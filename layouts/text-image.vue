@@ -18,9 +18,8 @@ const bestGuessBackgroundSize = (image?: string) => {
 
   if (image.startsWith('data:image/svg+xml')) return figureDefault
 
-  const path = new URL(image).pathname
+  const path = new URL(image, 'http://localhost').pathname
   if (path.endsWith('.svg')) return figureDefault
-
   return pictureDefault
 }
 
